@@ -18,23 +18,27 @@ The current working directory may be on a shared login node. On login nodes, lim
 
 Do not run heavy, long-running, or parallel workloads on a login node. This includes large builds, training or inference, large data processing, and multi-core or GPU workloads. If unsure whether a task is lightweight, assume it is not.
 
-Not all compute nodes have access to the internet. You may need to stage tarballs or wheels.
+Assume compute nodes compute nodes have access to the internet. You may need to stage tarballs or wheels.
 
 Tools such as VS Code often leave stale processes that can affect other users. Point these processes out and offer to terminate them.
 
 ## Use the scheduler for non-trivial work
 
-For interactive work, request an allocation:
+For interactive work, request an allocation in the terminal (do not run bare `salloc` from non-interactive agent tool calls, as it will hang):
 
 ```sh
-salloc --account=<account> --time=... --cpus-per-task=1 --mem=1G
+salloc --account=<account> --time=HH:MM:SS --cpus-per-task=1 --mem=1G
 ```
 
-Run unattended work through an `sbatch` script. Before starting anything that may consume significant CPU, memory, GPU resources, or wall time, stop and ask the user to move the work into an interactive job. Always request only the resources necessary to run the job; wasting resources affects other users. Limit test jobs. Bundle tasks that would otherwise run for less than 15 minutes. Jobs longer than 12 hours should implement checkpointing. Specifying unnecessary partitions or features will result in longer wait times.
+Run unattended work through an `sbatch` script. Before starting anything that may consume significant CPU, memory, GPU resources, or wall time, stop and ask to move the work into a Slurm job (`salloc` or `sbatch`), and confirm before submitting large jobs or cancelling jobs.
 
-Do not use tight polling loops against Slurm. Wait at least 60 seconds between queries, and avoid multiple monitoring loops. Prefer scheduler-native mechanisms such as job dependencies.
+- Request only the resources **necessary** to run the job; wasting resources affects other users. Note that Slurm defaults are 256 MB of memory, 1 node, and 1 CPU.
+- Match thread/worker counts to your allocation (e.g., `OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK`) rather than using all cores on the node.
+- Limit test jobs, bundle tasks that would otherwise run for less than 15 minutes, and implement checkpointing for jobs longer than 12 hours.
+- Do not specify unnecessary partitions or features, as this increases wait times. Check cluster-specific docs (using `$CC_CLUSTER`) for differences such as whole-node scheduling or `debugjob`.
+- Never use `sleep` (e.g., `sleep infinity`) to hold a job allocation idle.
 
-Never insert sleep commands into jobs.
+Do not run tight `while`/`watch` polling loops against Slurm (`squeue`/`sq`, `sacct`, `scontrol`). Wait at least 60 seconds between queries, avoid multiple monitoring loops, and prefer scheduler-native mechanisms such as `--dependency` or `--mail-type`.
 
 ## Use the Alliance Python wheelhouse
 
