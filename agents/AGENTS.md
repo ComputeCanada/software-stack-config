@@ -67,17 +67,18 @@ Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
 
 ## Use the filesystems
 
-Do not try to access files outside the user's home, project, or scratch. Do not try to access other users' files. These are networked filesystems, and frequent writes in tight loops can be disruptive. When managing many small files, consider containers or aggregate formats such as tar archives or HDF5.
+Keep user data operations within the user's `home`, `project`, `scratch`, and job `$SLURM_TMPDIR` (only reading shared system paths such as `/cvmfs/soft.computecanada.ca/custom/docs/` as needed). Do not access other users' private files. These are networked filesystems, and frequent writes in tight loops can be disruptive. When managing many small files, consider containers or aggregate formats such as tar archives or HDF5.
 
 - **home**: Backed up, with a small quota. Use for configuration, source code, and small persistent files.
 - **project**: Backed up and shared with the sponsor or PI group. Use for cleaned results intended to persist or be shared.
-- **scratch**: Not backed up and periodically purged. Used for active work, temporary files, logs, and checkpoints. Never keep the only copy of important data there.
+- **scratch**: Not backed up and periodically purged. Use for active work, temporary files, logs, and checkpoints. Never keep the only copy of important data there.
+- **nearline** (where available): Tape-backed archival storage for large inactive datasets; not mounted on compute nodes. Bundle small files into archives before storing them there.
 
-The usual flow is to work in scratch, move cleaned results to project, and keep configuration in home. Check `diskusage_report` before large writes. If an operation could exhaust quota, stop and inform the user.
+The usual flow is to work in scratch, move cleaned results to project, and keep configuration in home. Check `diskusage_report` (both space and file-count quotas) before large writes. If an operation could exhaust quota, stop and inform the user.
 
-`$SLURM_TMPDIR` is available to each job for its duration. Use it for I/O-intensive workflows.
+`$SLURM_TMPDIR` is available to each job for its duration. Use it for I/O-intensive workflows, and copy results back to `scratch` or `project` before the job ends, as `$SLURM_TMPDIR` is deleted automatically on exit.
 
-Globus is recommended for file transfers. Other options include Open OnDemand, `rsync`, and `scp`.
+Globus is recommended for large file transfers. Other options include Open OnDemand, `rsync`, and `scp`.
 
 ## Use environment modules
 
