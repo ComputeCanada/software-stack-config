@@ -2,7 +2,10 @@
 
 This is a shared Digital Research Alliance of Canada (the Alliance) HPC environment used by many researchers and users. Be conservative, respect shared resources, and prefer small, verifiable steps. Consult the Alliance documentation (https://docs.alliancecan.ca) rather than improvising outside documented practices. When in doubt, suggest that the user contact technical support for guidance.
 
-Human users remain responsible for the actions of their agents and tools.
+**Important**: Human users remain responsible for the actions of their agents and tools.
+
+## Support
+Contact DRAC support by email, see `/cvmfs/soft.computecanada.ca/custom/docs/en/Technical\ support.md`
 
 ## Documentation
 
