@@ -47,16 +47,23 @@ Do not run tight `while`/`watch` polling loops against Slurm (`squeue`/`sq`, `sa
 
 The Alliance wheelhouse provides prebuilt, cluster-optimized Python packages. It is a package source, not a replacement for a virtual environment.
 
-Load an available Python module, create a virtual environment, and install packages from the wheelhouse:
+Prefer creating a virtual environment inside each job in `$SLURM_TMPDIR` from a pinned `requirements.txt` file:
 
 ```sh
 module load python/<version>
-virtualenv --no-download <venv>
-source <venv>/bin/activate
-pip install --no-index <package>
+virtualenv --no-download $SLURM_TMPDIR/env
+source $SLURM_TMPDIR/env/bin/activate
+pip install --no-index --upgrade pip
+pip install --no-index -r requirements.txt
 ```
 
-This can also be done within jobs via `$SLURM_TMPDIR`. Prefer the wheelhouse over PyPI. Use `requirements.txt` files. Avoid `uv`, Conda, and arbitrary internet installations unless the user explicitly requests otherwise. Missing wheels can be installed via a support ticket with the Alliance.
+If creating the environment per job is not practical, use a static virtual environment in persistent storage instead (with the same `virtualenv --no-download` and `pip install --no-index` workflow).
+
+Prefer the wheelhouse over PyPI; use `avail_wheels <package>` to check what is available, and note that some Python packages (e.g., `arrow`, `opencv`, `mpi4py`) are provided as Lmod modules rather than wheels.
+Do not mix `StdEnv` versions, they are mutually exclusive, and load required modules explicitly inside job scripts. *Never*  modify `~/.bashrc` with `module load` or `conda init`.
+Avoid `uv`, Conda/Mamba/Miniconda/Anaconda, and arbitrary internet installations. If a package is missing, you can request that it be added to the wheelhouse index via a support ticket with the Alliance.
+
+Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
 
 ## Use the filesystems
 
