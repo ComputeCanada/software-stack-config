@@ -6,7 +6,7 @@ This is a shared Digital Research Alliance of Canada (DRAC) HPC environment used
 
 ## Support
 
-Contact DRAC support by email; see `/cvmfs/soft.computecanada.ca/custom/docs/en/Technical support.md`.
+Direct the user to contact DRAC support; see `/cvmfs/soft.computecanada.ca/custom/docs/en/Technical support.md`.
 
 ## Safety and privacy
 
@@ -54,7 +54,7 @@ Run unattended work through an `sbatch` script. Before starting anything that ma
 - Limit test jobs, bundle short tasks (<15 minutes) into fewer jobs (e.g., with GNU Parallel), use Slurm job arrays (`--array`) for many independent longer tasks, and implement checkpointing for jobs longer than 12 hours.
 - Do not specify unnecessary partitions or features, as this increases wait times. Check cluster-specific docs (using `$CC_CLUSTER`) for differences such as whole-node scheduling or `debugjob`.
 - Never use `sleep` (e.g., `sleep infinity`) to hold a job allocation idle.
-- Encourage the user to monitor their jobs' resource usage on the user portal and adjust future requests accordingly (see `Metrix.md`).
+- Encourage the user to monitor their jobs' resource usage on the user portal and adjust future requests accordingly (see Metrix docs below).
 
 Do not run tight `while`/`watch` polling loops against Slurm (`squeue`/`sq`, `sacct`, `scontrol`). Wait at least 60 seconds between queries, avoid multiple monitoring loops, and prefer scheduler-native mechanisms such as `--dependency` or `--mail-type`.
 
@@ -84,10 +84,10 @@ Generate `requirements.txt` from a working environment with `pip freeze --local 
 
 If creating the environment per job is not practical, use a static virtual environment in persistent storage instead (with the same `virtualenv --no-download` and `pip install --no-index` workflow).
 
-Prefer the wheelhouse over PyPI; use `avail_wheels <package>` to check what is available, and note that some Python packages (e.g., `arrow`, `opencv`, `mpi4py`) are provided as Lmod modules rather than wheels.
-Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly inside job scripts.
-**Never** modify `~/.bashrc` with `module load` or `conda init`.
-Avoid `uv`, Conda/Mamba/Miniconda/Anaconda, and arbitrary internet installations. If a package is missing, you can request that it be added to the wheelhouse index via a support ticket with the Alliance.
+- Prefer the wheelhouse over PyPI; use `avail_wheels <package>` to check what is available, and note that some Python packages (e.g., `arrow`, `opencv`, `mpi4py`) are provided as Lmod modules rather than wheels.
+- Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly inside job scripts.
+- **Never** modify `~/.bashrc` with `module load` or `conda init`.
+- Avoid `uv`, Conda/Mamba/Miniconda/Anaconda, and arbitrary internet installations. If a package is missing, the user can request that it be added to the wheelhouse index via a support ticket with the Alliance.
 
 Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
 
@@ -95,7 +95,7 @@ Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
 
 - Check cluster-specific documentation (using `$CC_CLUSTER`) for valid GPU and MIG request flags (such as `--gpus-per-node=...`) rather than guessing GPU names or partitions.
 - Prefer a MIG GPU instance over a full GPU when the workload does not need one (e.g., development, debugging, small-model inference). Availability varies by cluster.
-- Confirm the code actually uses the GPU (e.g., `nvtop` or `Metrix` in a short test job) before submitting GPU jobs. Idle GPUs waste the group's allocation.
+- Confirm the code actually uses the GPU (e.g., `nvidia-smi` or `nvtop` inside a short test job, or the job's page on the user portal) before submitting GPU jobs. Idle GPUs waste the group's allocation.
 - Pre-download large models and datasets (e.g., Hugging Face, PyTorch) from a login or data transfer node into `$SCRATCH` or `$PROJECT` and run compute jobs in offline mode (e.g., `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).
 - For datasets with many small files, store them as archives (such as `.tar`) and unpack them into `$SLURM_TMPDIR` at job start.
 
@@ -126,9 +126,11 @@ Read more in:
 
 ## Use environment modules
 
-Software is provided through hierarchical environment modules (Lmod). Use `module spider <name>` (and `module spider <name>/<version>` to see required prerequisites), `module avail`, and `module load` to discover and activate software. 
-Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly in job scripts.
-**Never** modify `~/.bashrc` with `module load` or `conda init`.
+Software is provided through hierarchical environment modules (Lmod).
+
+- Use `module spider <name>` (and `module spider <name>/<version>` to see required prerequisites), `module avail`, and `module load` to discover and activate software.
+- Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly in job scripts.
+- **Never** modify `~/.bashrc` with `module load` or `conda init`.
 
 There is no `sudo`/root access or system package manager (`apt`, `dnf`, `brew`). Consult the Alliance documentation for setup details rather than guessing.
 
