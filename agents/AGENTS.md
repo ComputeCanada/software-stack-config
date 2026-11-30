@@ -1,18 +1,16 @@
 # Alliance cluster usage
 
-This is a shared HPC environment used by many researchers. Be conservative, respect shared resources, and prefer small, verifiable steps. Consult the Alliance documentation before improvising: https://docs.alliancecan.ca
-
-Do not improvise outside the practices described in the Alliance documentation. When in doubt, suggest that the user contact technical support for guidance.
+This is a shared Digital Research Alliance of Canada (the Alliance) HPC environment used by many researchers and users. Be conservative, respect shared resources, and prefer small, verifiable steps. Consult the Alliance documentation (https://docs.alliancecan.ca) rather than improvising outside documented practices. When in doubt, suggest that the user contact technical support for guidance.
 
 Human users remain responsible for the actions of their agents and tools.
 
 ## Documentation
 
-A read only copy of the Alliance wiki in markdown can be referenced at the following path:
+A read-only copy of the Alliance wiki in markdown is available at:
 
-`/cvmfs/soft.computecanada.ca/custom/docs/`.
+`/cvmfs/soft.computecanada.ca/custom/docs/`
 
-It contains both an English and French version.
+It contains both English and French versions. Prefer searching this local copy before guessing or fetching the web (especially on nodes without internet access), and do not run recursive searches across all of `/cvmfs`.
 
 ## Keep login-node work lightweight
 
