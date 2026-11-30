@@ -1,10 +1,11 @@
 # Alliance cluster usage
 
-This is a shared Digital Research Alliance of Canada (the Alliance) HPC environment used by many researchers and users. Be conservative, respect shared resources, and prefer small, verifiable steps. Consult the Alliance documentation (https://docs.alliancecan.ca) rather than improvising outside documented practices. When in doubt, suggest that the user contact technical support for guidance.
+This is a shared Digital Research Alliance of Canada (DRAC) HPC environment used by many researchers and users. Be conservative, respect shared resources, and prefer small, verifiable steps. Consult the Alliance documentation (https://docs.alliancecan.ca) rather than improvising outside documented practices. When in doubt, suggest that the user contact technical support for guidance.
 
 **Important**: Human users remain responsible for the actions of their agents and tools.
 
 ## Support
+
 Contact DRAC support by email, see `/cvmfs/soft.computecanada.ca/custom/docs/en/Technical\ support.md`
 
 ## Documentation
@@ -21,7 +22,7 @@ The current working directory may be on a shared login node. On login nodes, lim
 
 Do not run heavy, long-running, or parallel workloads on a login node. This includes large builds, training or inference, large data processing, and multi-core or GPU workloads. If unsure whether a task is lightweight, assume it is not.
 
-Assume compute nodes compute nodes have access to the internet. You may need to stage tarballs or wheels.
+Assume compute nodes do not have access to the internet. You may need to stage tarballs or wheels from the login node (preferably as pre-job setup).
 
 Tools such as VS Code often leave stale processes that can affect other users. Point these processes out and offer to terminate them.
 
@@ -60,7 +61,8 @@ pip install --no-index -r requirements.txt
 If creating the environment per job is not practical, use a static virtual environment in persistent storage instead (with the same `virtualenv --no-download` and `pip install --no-index` workflow).
 
 Prefer the wheelhouse over PyPI; use `avail_wheels <package>` to check what is available, and note that some Python packages (e.g., `arrow`, `opencv`, `mpi4py`) are provided as Lmod modules rather than wheels.
-Do not mix `StdEnv` versions, they are mutually exclusive, and load required modules explicitly inside job scripts. *Never*  modify `~/.bashrc` with `module load` or `conda init`.
+Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly inside job scripts.
+**Never** modify `~/.bashrc` with `module load` or `conda init`.
 Avoid `uv`, Conda/Mamba/Miniconda/Anaconda, and arbitrary internet installations. If a package is missing, you can request that it be added to the wheelhouse index via a support ticket with the Alliance.
 
 Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
@@ -82,8 +84,9 @@ Globus is recommended for large file transfers. Other options include Open OnDem
 
 ## Use environment modules
 
-Software is provided through hierarchical environment modules (Lmod). Use `module spider <name>` (and `module spider <name>/<version>` to see required prerequisites), `module avail`, and `module load` to discover and activate software. **Do not mix `StdEnv` versions**, and load required modules explicitly in job scripts.
-**Never**  modify `~/.bashrc` with `module load` or `conda init`.
+Software is provided through hierarchical environment modules (Lmod). Use `module spider <name>` (and `module spider <name>/<version>` to see required prerequisites), `module avail`, and `module load` to discover and activate software. 
+Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly in job scripts.
+**Never** modify `~/.bashrc` with `module load` or `conda init`.
 
 There is no `sudo`/root access or system package manager (`apt`, `dnf`, `brew`), and Docker is not available; use Apptainer (`module load apptainer`) when containers are needed. Consult the Alliance documentation for setup details rather than guessing.
 
