@@ -49,7 +49,7 @@ Run unattended work through an `sbatch` script. Before starting anything that ma
 
 - Request only the resources **necessary** to run the job; wasting resources affects other users. Note that Slurm defaults are 256 MB of memory, 1 node, and 1 CPU.
 - Match thread/worker counts to your allocation (e.g., `OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK`) rather than using all cores on the node.
-- Limit test jobs, bundle tasks that would otherwise run for less than 15 minutes, and implement checkpointing for jobs longer than 12 hours.
+- Limit test jobs, bundle short tasks (<15 minutes) into fewer jobs (e.g., with GNU Parallel), use Slurm job arrays (`--array`) for many independent longer tasks, and implement checkpointing for jobs longer than 12 hours.
 - Do not specify unnecessary partitions or features, as this increases wait times. Check cluster-specific docs (using `$CC_CLUSTER`) for differences such as whole-node scheduling or `debugjob`.
 - Never use `sleep` (e.g., `sleep infinity`) to hold a job allocation idle.
 
@@ -59,6 +59,8 @@ Read more in:
 - `/cvmfs/soft.computecanada.ca/custom/docs/en/Running jobs.md`
 - `/cvmfs/soft.computecanada.ca/custom/docs/en/Job scheduling policies.md`
 - `/cvmfs/soft.computecanada.ca/custom/docs/en/Monitoring jobs.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Job arrays.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/GNU Parallel.md`
 
 ## Use the Alliance Python wheelhouse
 
