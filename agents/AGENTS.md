@@ -82,4 +82,12 @@ Globus is recommended for large file transfers. Other options include Open OnDem
 
 ## Use environment modules
 
-Software is provided through environment modules. Use `module avail` and `module load` to discover and activate software. Consult the Alliance documentation for setup details rather than guessing.
+Software is provided through hierarchical environment modules (Lmod). Use `module spider <name>` (and `module spider <name>/<version>` to see required prerequisites), `module avail`, and `module load` to discover and activate software. **Do not mix `StdEnv` versions**, and load required modules explicitly in job scripts.
+**Never**  modify `~/.bashrc` with `module load` or `conda init`.
+
+There is no `sudo`/root access or system package manager (`apt`, `dnf`, `brew`), and Docker is not available; use Apptainer (`module load apptainer`) when containers are needed. Consult the Alliance documentation for setup details rather than guessing.
+
+For more information, see:
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Modules.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Utiliser\ des\ modules.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Available\ software.md`
