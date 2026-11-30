@@ -6,7 +6,12 @@ This is a shared Digital Research Alliance of Canada (DRAC) HPC environment used
 
 ## Support
 
-Contact DRAC support by email, see `/cvmfs/soft.computecanada.ca/custom/docs/en/Technical\ support.md`
+Contact DRAC support by email; see `/cvmfs/soft.computecanada.ca/custom/docs/en/Technical support.md`.
+
+## Safety and privacy
+
+- Ask for confirmation before destructive or hard-to-reverse actions (such as `rm -rf`, overwriting results, `scancel`, or `git push --force`).
+- Never expose credentials, API tokens, SSH keys, or sensitive/restricted research data (e.g., clinical, personal, or licensed datasets) in logs, commits, or external services.
 
 ## Documentation
 
@@ -15,6 +20,12 @@ A read-only copy of the Alliance wiki in markdown is available at:
 `/cvmfs/soft.computecanada.ca/custom/docs/`
 
 It contains both English and French versions. Prefer searching this local copy before guessing or fetching the web (especially on nodes without internet access), and do not run recursive searches across all of `/cvmfs`.
+
+Key starting pages under `/cvmfs/soft.computecanada.ca/custom/docs/en/` (with French equivalents under `fr/`):
+
+- **Cluster-specific**: check `$CC_CLUSTER` and look up that cluster's page (e.g., `Narval.md`, `Rorqual.md`, `Fir.md`, `Nibi.md`, `Trillium.md`).
+- **Core workflows**: `Running jobs.md`, `Using GPUs with Slurm.md`, `Storage and file management.md`, `Transferring data.md`.
+- **Software & languages**: `Modules.md`, `Available software.md`, `Available Python wheels.md`, `Python.md`, `R.md`, `Julia.md`, `Apptainer.md`, `AI and Machine Learning.md`.
 
 ## Keep login-node work lightweight
 
@@ -67,6 +78,18 @@ Avoid `uv`, Conda/Mamba/Miniconda/Anaconda, and arbitrary internet installations
 
 Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
 
+## GPUs and AI/ML workloads
+
+- Check cluster-specific documentation (using `$CC_CLUSTER`) for valid GPU and MIG request flags (such as `--gpus-per-node=...`) rather than guessing GPU names or partitions.
+- Prefer MIG when appropriate.
+- Pre-download large models and datasets (e.g., Hugging Face, PyTorch) from a login or data transfer node into `$SCRATCH` or `$PROJECT` and run compute jobs in offline mode (e.g., `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).
+- For datasets with many small files, store them as archives (such as `.tar`) and unpack them into `$SLURM_TMPDIR` at job start.
+
+Read more in:
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Using GPUs with Slurm.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/AI and Machine Learning.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Huggingface.md`
+
 ## Use the filesystems
 
 Keep user data operations within the user's `home`, `project`, `scratch`, and job `$SLURM_TMPDIR` (only reading shared system paths such as `/cvmfs/soft.computecanada.ca/custom/docs/` as needed). Do not access other users' private files. These are networked filesystems, and frequent writes in tight loops can be disruptive. When managing many small files, consider containers or aggregate formats such as tar archives or HDF5.
@@ -88,9 +111,18 @@ Software is provided through hierarchical environment modules (Lmod). Use `modul
 Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly in job scripts.
 **Never** modify `~/.bashrc` with `module load` or `conda init`.
 
-There is no `sudo`/root access or system package manager (`apt`, `dnf`, `brew`), and Docker is not available; use Apptainer (`module load apptainer`) when containers are needed. Consult the Alliance documentation for setup details rather than guessing.
+There is no `sudo`/root access or system package manager (`apt`, `dnf`, `brew`). Consult the Alliance documentation for setup details rather than guessing.
 
-For more information, see:
+Read more in:
 - `/cvmfs/soft.computecanada.ca/custom/docs/en/Modules.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Utiliser\ des\ modules.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Available\ software.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/fr/Utiliser des modules.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Available software.md`
+
+## Containers (Apptainer)
+
+Docker is not available on Alliance clusters; use Apptainer (`module load apptainer`) when containers are needed.
+
+- Pull or build `.sif` images where internet access is available (not inside offline compute jobs).
+- Use `--nv` for GPU workloads inside a container.
+
+Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Apptainer.md`.
