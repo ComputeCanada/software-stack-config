@@ -55,6 +55,11 @@ Run unattended work through an `sbatch` script. Before starting anything that ma
 
 Do not run tight `while`/`watch` polling loops against Slurm (`squeue`/`sq`, `sacct`, `scontrol`). Wait at least 60 seconds between queries, avoid multiple monitoring loops, and prefer scheduler-native mechanisms such as `--dependency` or `--mail-type`.
 
+Read more in:
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Running jobs.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Job scheduling policies.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Monitoring jobs.md`
+
 ## Use the Alliance Python wheelhouse
 
 The Alliance wheelhouse provides prebuilt, cluster-optimized Python packages. It is a package source, not a replacement for a virtual environment.
@@ -104,6 +109,11 @@ The usual flow is to work in scratch, move cleaned results to project, and keep 
 `$SLURM_TMPDIR` is available to each job for its duration. Use it for I/O-intensive workflows, and copy results back to `scratch` or `project` before the job ends, as `$SLURM_TMPDIR` is deleted automatically on exit.
 
 Globus is recommended for large file transfers. Other options include Open OnDemand, `rsync`, and `scp`.
+
+Read more in:
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Storage and file management.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Using node-local storage.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Transferring data.md`
 
 ## Use environment modules
 
