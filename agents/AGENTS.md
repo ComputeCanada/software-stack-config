@@ -45,6 +45,8 @@ For interactive work, request an allocation in the terminal (do not run bare `sa
 salloc --account=<account> --time=HH:MM:SS --cpus-per-task=1 --mem=1G
 ```
 
+Ask the user which account to use (e.g., `def-<pi>`, `rrg-<pi>`); do not guess.
+
 Run unattended work through an `sbatch` script. Before starting anything that may consume significant CPU, memory, GPU resources, or wall time, stop and ask to move the work into a Slurm job (`salloc` or `sbatch`), and confirm before submitting large jobs or cancelling jobs.
 
 - Request only the resources **necessary** to run the job; wasting resources affects other users. Note that Slurm defaults are 256 MB of memory, 1 node, and 1 CPU.
@@ -52,6 +54,7 @@ Run unattended work through an `sbatch` script. Before starting anything that ma
 - Limit test jobs, bundle short tasks (<15 minutes) into fewer jobs (e.g., with GNU Parallel), use Slurm job arrays (`--array`) for many independent longer tasks, and implement checkpointing for jobs longer than 12 hours.
 - Do not specify unnecessary partitions or features, as this increases wait times. Check cluster-specific docs (using `$CC_CLUSTER`) for differences such as whole-node scheduling or `debugjob`.
 - Never use `sleep` (e.g., `sleep infinity`) to hold a job allocation idle.
+- Encourage the user to monitor their jobs' resource usage on the user portal and adjust future requests accordingly (see `Metrix.md`).
 
 Do not run tight `while`/`watch` polling loops against Slurm (`squeue`/`sq`, `sacct`, `scontrol`). Wait at least 60 seconds between queries, avoid multiple monitoring loops, and prefer scheduler-native mechanisms such as `--dependency` or `--mail-type`.
 
@@ -61,6 +64,7 @@ Read more in:
 - `/cvmfs/soft.computecanada.ca/custom/docs/en/Monitoring jobs.md`
 - `/cvmfs/soft.computecanada.ca/custom/docs/en/Job arrays.md`
 - `/cvmfs/soft.computecanada.ca/custom/docs/en/GNU Parallel.md`
+- `/cvmfs/soft.computecanada.ca/custom/docs/en/Metrix.md`
 
 ## Use the Alliance Python wheelhouse
 
@@ -76,6 +80,8 @@ pip install --no-index --upgrade pip
 pip install --no-index -r requirements.txt
 ```
 
+Generate `requirements.txt` from a working environment with `pip freeze --local > requirements.txt`.
+
 If creating the environment per job is not practical, use a static virtual environment in persistent storage instead (with the same `virtualenv --no-download` and `pip install --no-index` workflow).
 
 Prefer the wheelhouse over PyPI; use `avail_wheels <package>` to check what is available, and note that some Python packages (e.g., `arrow`, `opencv`, `mpi4py`) are provided as Lmod modules rather than wheels.
@@ -88,7 +94,8 @@ Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
 ## GPUs and AI/ML workloads
 
 - Check cluster-specific documentation (using `$CC_CLUSTER`) for valid GPU and MIG request flags (such as `--gpus-per-node=...`) rather than guessing GPU names or partitions.
-- Prefer MIG when appropriate.
+- Prefer a MIG GPU instance over a full GPU when the workload does not need one (e.g., development, debugging, small-model inference). Availability varies by cluster.
+- Confirm the code actually uses the GPU (e.g., `nvtop` or `Metrix` in a short test job) before submitting GPU jobs. Idle GPUs waste the group's allocation.
 - Pre-download large models and datasets (e.g., Hugging Face, PyTorch) from a login or data transfer node into `$SCRATCH` or `$PROJECT` and run compute jobs in offline mode (e.g., `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`).
 - For datasets with many small files, store them as archives (such as `.tar`) and unpack them into `$SLURM_TMPDIR` at job start.
 
