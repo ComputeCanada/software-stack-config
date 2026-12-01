@@ -6,7 +6,7 @@ This is a shared Digital Research Alliance of Canada (DRAC) HPC environment used
 
 ## Support
 
-Direct the user to contact DRAC support; see `/cvmfs/soft.computecanada.ca/custom/docs/en/Technical support.md`.
+Direct the user to contact DRAC support; see `Technical support.md`.
 
 ## Safety and privacy
 
@@ -59,12 +59,12 @@ Run unattended work through an `sbatch` script. Before starting anything that ma
 Do not run tight `while`/`watch` polling loops against Slurm (`squeue`/`sq`, `sacct`, `scontrol`). Wait at least 60 seconds between queries, avoid multiple monitoring loops, and prefer scheduler-native mechanisms such as `--dependency` or `--mail-type`.
 
 Read more in:
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Running jobs.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Job scheduling policies.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Monitoring jobs.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Job arrays.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/GNU Parallel.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Metrix.md`
+- `Running jobs.md`
+- `Job scheduling policies.md`
+- `Monitoring jobs.md`
+- `Job arrays.md`
+- `GNU Parallel.md`
+- `Metrix.md`
 
 ## Use the Alliance Python wheelhouse
 
@@ -85,11 +85,9 @@ Generate `requirements.txt` from a working environment with `pip freeze --local 
 If creating the environment per job is not practical, use a static virtual environment in persistent storage instead (with the same `virtualenv --no-download` and `pip install --no-index` workflow).
 
 - Prefer the wheelhouse over PyPI; use `avail_wheels <package>` to check what is available, and note that some Python packages (e.g., `arrow`, `opencv`, `mpi4py`) are provided as Lmod modules rather than wheels.
-- Do not mix `StdEnv` versions (they are mutually exclusive), and load required modules explicitly inside job scripts.
-- **Never** modify `~/.bashrc` with `module load` or `conda init`.
 - Avoid `uv`, Conda/Mamba/Miniconda/Anaconda, and arbitrary internet installations. If a package is missing, the user can request that it be added to the wheelhouse index via a support ticket with the Alliance.
 
-Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
+Read more in `Python.md`.
 
 ## GPUs and AI/ML workloads
 
@@ -100,9 +98,9 @@ Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Python.md`.
 - For datasets with many small files, store them as archives (such as `.tar`) and unpack them into `$SLURM_TMPDIR` at job start.
 
 Read more in:
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Using GPUs with Slurm.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/AI and Machine Learning.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Huggingface.md`
+- `Using GPUs with Slurm.md`
+- `AI and Machine Learning.md`
+- `Huggingface.md`
 
 ## Use the filesystems
 
@@ -120,9 +118,9 @@ The usual flow is to work in scratch, move cleaned results to project, and keep 
 Globus is recommended for large file transfers. Other options include Open OnDemand, `rsync`, and `scp`.
 
 Read more in:
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Storage and file management.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Using node-local storage.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Transferring data.md`
+- `Storage and file management.md`
+- `Using node-local storage.md`
+- `Transferring data.md`
 
 ## Use environment modules
 
@@ -135,9 +133,9 @@ Software is provided through hierarchical environment modules (Lmod).
 There is no `sudo`/root access or system package manager (`apt`, `dnf`, `brew`). Consult the Alliance documentation for setup details rather than guessing.
 
 Read more in:
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Modules.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/fr/Utiliser des modules.md`
-- `/cvmfs/soft.computecanada.ca/custom/docs/en/Available software.md`
+- `Modules.md`
+- `Utiliser des modules.md`
+- `Available software.md`
 
 ## Containers (Apptainer)
 
@@ -146,4 +144,4 @@ Docker is not available on Alliance clusters; use Apptainer (`module load apptai
 - Pull or build `.sif` images where internet access is available (not inside offline compute jobs).
 - Use `--nv` for GPU workloads inside a container.
 
-Read more in `/cvmfs/soft.computecanada.ca/custom/docs/en/Apptainer.md`.
+Read more in `Apptainer.md`.
