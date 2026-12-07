@@ -58,6 +58,21 @@
                 },
                 "unix_socket": true
             },
+            "calame": {
+                "command": [
+                    "calame-launch",
+                    "app",
+		    "pid",
+		    "--socket={unix_socket}"
+                ],
+                "timeout": 180,
+                "launcher_entry": {
+                    "title": "Calame",
+                    "enabled": true,
+                    "icon_path": "/cvmfs/soft.computecanada.ca/config/jupyterhub_node/icons/calame.svg"
+                },
+                "unix_socket": true
+            },
             "tensorboard": {
                 "command": [
                     "tensorboard-wrap",
